@@ -3,6 +3,7 @@
 #include "NPC.h"
 #include "Warrior.h"
 #include "Characters.h"
+#include <algorithm>
 
 //конструктор по умолчанию
 Warrior::Warrior()
@@ -58,4 +59,22 @@ void Warrior::Relaculate() {
 Warrior::~Warrior() //деструктор (вызывается сам в момент высвобождения памяти экземпляра)
 {
 	cout << name << " пал смертью храбрых" << endl;
+}
+
+
+
+
+
+//добавить:
+
+void SoftWeapons();
+
+void Warrior::SoftWeapons() {
+	//1. сортировка по возрастанию урона/качества
+	std::sort(weapons.begin(), weapons.end());
+	//2. наиболее лучшее оружие
+	auto best = std::max_element(weapons.begins(), weapons.end());
+	//3. одинаково оружие
+	//auto result = std::find(weapons.begin(), weapons.end(), newWeapon);
+
 }

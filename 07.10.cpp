@@ -17,6 +17,10 @@
 
 using namespace std;
 
+//реализуем сравнение обычным методом (внутри класса - в оружие)
+//bool isEqual(const Weapon& other) const;
+
+
 void TakeDamage(NPC* npc, unsigned int damage)
 {
 	npc->SetHealth(npc->GetHealth() - damage);
@@ -109,7 +113,32 @@ int main()
 	}
 
 	return 0;
-}
+
+
+
+	Weapon axe, sword;
+	axe.damage = 25; sword.damage = 25;
+	axe.quality = WeaponQuality::Common; sword.quality = WeaponQuality::Epic;
+	axe.name = "Топор", sword.name = "Меч";
+	if (axe != sword)
+		cout << "разное оружие" << endl;
+	else
+		cout << "одинаковое оружие" << endl;
+
+	if (axe>= sword)
+		cout << "одинаковое оружие" << endl;
+	else
+		cout << "топор дает больше урона" << endl;
+
+	if (axe <= sword)
+		cout << "меч лучше топора" << endl;
+	else
+		cout << "топор лучше меча" << endl;
+ }
+
+
+///player class добавить и так далее
+
 
 
 //ДЗ с 08.09: drawio (дорисовать диаграммку, добавить в репозиторий
