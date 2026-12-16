@@ -127,7 +127,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="07.10.cpp" />
+    <ClCompile Include="07.10.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
     <ClCompile Include="Archer.cpp" />
     <ClCompile Include="GameEvents.cpp" />
     <ClCompile Include="GameLog.cpp" />

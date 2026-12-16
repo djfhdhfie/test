@@ -19,4 +19,4 @@ class Rogue : virtual public NPC {};
 
 
 //сюда классы Warrior, Wizard, Evil, Paladin, Archer, Rogue
-//в них должен использоваться std::string и std::vector (или добавьте using namespace std; в начале этого файла)
+//в них должен использоваться std::string и std::vector (или добавить using namespace std; в начале этого файла)
