@@ -69,6 +69,24 @@
     <ClCompile Include="characterfactory.cpp">
       <Filter>Исходные файлы\classes</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_draw.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_tables.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_widgets.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\backends\imgui_impl_dx11.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\backends\imgui_impl_win32.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Evil.h">

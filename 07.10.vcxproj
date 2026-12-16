@@ -105,6 +105,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\Users\men'\Desktop\lang\libs-20261216\libs\SFML;"C:\Users\men'\Desktop\imgui-master\imgui-master";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -120,6 +121,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\Users\men'\Desktop\lang\libs-20261216\libs\SFML;"C:\Users\men'\Desktop\imgui-master\imgui-master";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -127,9 +129,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui.cpp" />
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_draw.cpp" />
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_tables.cpp" />
+    <ClCompile Include="..\..\..\Desktop\imgui-master\imgui-master\imgui_widgets.cpp" />
     <ClCompile Include="07.10.cpp">
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\men'\Desktop\imgui-master;C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\men'\Desktop\imgui-master;C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ClCompile Include="Archer.cpp" />
     <ClCompile Include="characterfactory.cpp" />
