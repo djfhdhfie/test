@@ -3,6 +3,7 @@
 #include <memory>
 #include <string>
 
+#include <cstdlib>
 #include "Enums.h"
 #include "NPC.h"
 #include "Weapon.h"
@@ -14,6 +15,12 @@
 #include "Rogue.h"
 #include "Evil.h"
 #include "Player.h"
+
+#include <SFML/Graphics.hpp>
+#include <imgui.h>
+#include <imgui-SFML.h>
+
+#include "GameLog.h"
 
 using namespace std;
 

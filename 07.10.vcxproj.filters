@@ -51,6 +51,9 @@
     <ClCompile Include="Rogue.cpp">
       <Filter>Исходные файлы\classes</Filter>
     </ClCompile>
+    <ClCompile Include="GameLog.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Evil.h">
@@ -78,6 +81,9 @@
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
     <ClInclude Include="Rogue.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
+    <ClInclude Include="GameLog.h">
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
   </ItemGroup>
