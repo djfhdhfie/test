@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <iostream>
 
-Wizard::Wizard()
+Wizard::Wizard(string name, unsigned int lvl)
 {
     damage = 27;
     health = 21;

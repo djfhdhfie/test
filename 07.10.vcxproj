@@ -129,7 +129,9 @@
   <ItemGroup>
     <ClCompile Include="07.10.cpp" />
     <ClCompile Include="Archer.cpp" />
+    <ClCompile Include="GameEvents.cpp" />
     <ClCompile Include="GameLog.cpp" />
+    <ClCompile Include="GameStatistics.cpp" />
     <ClCompile Include="NPC.cpp" />
     <ClCompile Include="NPC.h" />
     <ClCompile Include="Paladin.cpp" />
@@ -145,6 +147,7 @@
     <ClInclude Include="Characters.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Evil.h" />
+    <ClInclude Include="GameEvents.h" />
     <ClInclude Include="GameLog.h" />
     <ClInclude Include="GameStatistics.h" />
     <ClInclude Include="Paladin.h" />

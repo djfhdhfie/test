@@ -20,9 +20,20 @@
 #include <imgui.h>
 #include <imgui-SFML.h>
 
-#include "GameLog.h"
+#include <GameEvents.h>
+#include <GameLog.h>
+//добавить остальные
+
 
 using namespace std;
+
+void ClearScreen() {
+#ifdef _WIN32
+	system("cls");
+#else
+	system("clear");
+#endif
+}
 
 //реализуем сравнение обычным методом (внутри класса - в оружие)
 //bool isEqual(const Weapon& other) const;
@@ -46,8 +57,40 @@ string GetQualityName(WeaponQuality quality) {
 	}
 }
 
+
+
+
 int main()
 {
+	
+	GameLog log;
+	GameStatistics statistics;
+	GameEvents events;
+
+
+
+	GameLog log;
+	GameStatistics statistics;
+
+	vector<IGameEventListener*> listeners;
+
+	listeners.push_back(&log);
+	listeners.push_back(&statistics);
+
+	for (IGameEventListener* listener : listeners) //код расширяемый, можем добавлять, не изменяя ничего в классах
+		listener->OnlyUp("Gena", 3);
+	statistics.Show();
+
+
+	Player player;
+	GameStatistics currentState = GameState::MainMenu;
+
+	/*IGameEventListener& listener = log; //создалась ссылка на объект, это не сам объект
+	listener.OnLvlUp("Arthur", 2);
+	*/
+
+
+
 	system("chcp 1251");
 	setlocale(LC_ALL, "Rus");
 

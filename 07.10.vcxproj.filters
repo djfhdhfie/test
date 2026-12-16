@@ -54,6 +54,12 @@
     <ClCompile Include="GameLog.cpp">
       <Filter>Исходные файлы\classes</Filter>
     </ClCompile>
+    <ClCompile Include="GameStatistics.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="GameEvents.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Evil.h">
@@ -87,6 +93,9 @@
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
     <ClInclude Include="GameStatistics.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
+    <ClInclude Include="GameEvents.h">
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
   </ItemGroup>

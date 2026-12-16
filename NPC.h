@@ -2,6 +2,8 @@
 
 #include <string>
 
+
+
 class NPC
 {
 protected:
@@ -15,6 +17,8 @@ private:
     bool isEnemy = true;
 
 public:
+	void 
+	virtual ~NPC() = default;
     unsigned int GetDamage();
     unsigned int GetHealth();
     void SetHealth(unsigned int health);
@@ -22,7 +26,7 @@ public:
     void GetInfo();
 
     virtual void Create();
-    void LvlUp();
+    void LvlUp(GameEvents& events);
     void Relaculate();
 
     friend void TakeDamage(NPC* npc, unsigned int damage);

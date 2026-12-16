@@ -1,7 +1,12 @@
 #include "NPC.h"
 
 #include <iostream>
+#include "GameEvents.h"
 using namespace std;
+
+void NPC::SetEvents(GameEvents& events) {
+    this->events = &events;
+}
 
 unsigned int NPC::GetDamage()
 {
@@ -30,11 +35,15 @@ void NPC::GetInfo()
 void NPC::Create()
 {}
 
-void NPC::LvlUp()
+void NPC::LvlUp(GameEvents& events)
 {
     cout << name << " получил новый уровень" << endl;
     lvl;
     Relaculate();
+
+    if (events != null) {
+        events->NotifyLvlUp(name, lvl);
+    }
 }
 
 void NPC::Relaculate()
