@@ -86,5 +86,8 @@
     <ClInclude Include="GameLog.h">
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
+    <ClInclude Include="GameStatistics.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -146,6 +146,7 @@
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Evil.h" />
     <ClInclude Include="GameLog.h" />
+    <ClInclude Include="GameStatistics.h" />
     <ClInclude Include="Paladin.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Rogue.h" />
