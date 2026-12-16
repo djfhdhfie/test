@@ -1,32 +1,36 @@
 #pragma once
-
+#include <iosfwd>
 #include <string>
 #include <vector>
-
 #include "NPC.h"
-
-struct Spell
-{
-    std::string name{ "spell" };
-    unsigned int damage{ 1 };
-};
+#include "Spell.h"
 
 class Wizard : virtual public NPC
 {
 protected:
-    short intellect{ 29 };
-    std::vector<Spell> spells;
+	short intellect{ 30 };
+	std::vector<Spell> spells;
+
+	void SaveWizard(std::ostream& out) const;
+	bool LoadWizard(std::istream& in);
 
 public:
-    Wizard(); // конструктор вызывается в момент создания экземпляра
+	Wizard();
+	Wizard(std::string name, unsigned int lvl);
 
-    void Create() override;
+	void Create() override;
+	void GetInfo() const override;
+	void LearnSpell();
+	void Relaculate() override;
+	void SetWeaponQuality(WeaponQuality quality) override;
 
-    void GetInfo();
+	void Save(std::ostream& out) const override;
+	bool Load(std::istream& in) override;
 
-    void LearnSpell();
+	PlayerClass GetClass() const override
+	{
+		return PlayerClass::wizard;
+	}
 
-    void Relaculate();
-
-    ~Wizard();
+	~Wizard() override;
 };

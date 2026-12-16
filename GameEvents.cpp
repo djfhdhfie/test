@@ -1,6 +1,12 @@
 #include "GameEvents.h"
 
-void GameEvents::Subscribe(ilogb listener) {
+void GameEvents::Subscribe(IGameEventListener& listener)
+{
 	listeners.push_back(&listener);
 }
-void Game Events::NotifyLvlUp
+
+void GameEvents::NotifyLvlUp(const std::string& name, int lvl)
+{
+	for (IGameEventListener* listener : listeners)
+		listener->OnLvlUp(name, lvl);
+}

@@ -60,6 +60,15 @@
     <ClCompile Include="GameEvents.cpp">
       <Filter>Исходные файлы\classes</Filter>
     </ClCompile>
+    <ClCompile Include="Weapon.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="Evil.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
+    <ClCompile Include="characterfactory.cpp">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Evil.h">
@@ -98,5 +107,17 @@
     <ClInclude Include="GameEvents.h">
       <Filter>Исходные файлы\classes</Filter>
     </ClInclude>
+    <ClInclude Include="playerclass.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
+    <ClInclude Include="IGameEventListener.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
+    <ClInclude Include="characterfactory.h">
+      <Filter>Исходные файлы\classes</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CppProperties.json" />
   </ItemGroup>
 </Project>

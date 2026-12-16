@@ -1,79 +1,58 @@
 #pragma once
 
 #include <string>
+#include <iosfwd>
+#include "playerclass.h"
+#include "Enums.h"
 
-
+class GameEvents;
 
 class NPC
 {
 protected:
-    std::string name{ "npc" };
-    unsigned int damage{ 2 };
-    unsigned int health{ 5 };
-    short lvl = 1;
-    unsigned int armor = 2;
+	std::string name{ "npc" };
+	unsigned int damage{ 2 };
+	unsigned int health{ 5 };
+	short lvl = 1;
+	unsigned int armor = 2;
+	GameEvents* events = nullptr; //подписчики на события (не владеем)
+
+	void ReadName(); //ввод имени с пробелами
 
 private:
-    bool isEnemy = true;
+	bool isEnemy = true;
 
 public:
-	void 
 	virtual ~NPC() = default;
-    unsigned int GetDamage();
-    unsigned int GetHealth();
-    void SetHealth(unsigned int health);
 
-    void GetInfo();
+	unsigned int GetDamage() const;
+	unsigned int GetHealth() const;
+	void SetHealth(unsigned int health);
+	void SetEvents(GameEvents& events);
 
-    virtual void Create();
-    void LvlUp(GameEvents& events);
-    void Relaculate();
+	virtual void GetInfo() const;
+	virtual void Create();
+	virtual void LvlUp();
+	virtual void Relaculate();
+	virtual void SetWeaponQuality(WeaponQuality) {} //по умолчанию оружия нет
 
-    friend void TakeDamage(NPC* npc, unsigned int damage);
+	virtual void Save(std::ostream& out) const;
+	virtual bool Load(std::istream& in);
 
-    virtual ~NPC() = default;
-
-
-	bool operator == (const Weapon& other) const) {
-		return this->name == other.name;
-		&& this->damage = other.damage;
-		&& this->quality == other.quality;
-	};
-
-	// ругается, потому что тело перегрузки отстутствует
-	//cout << (axe == sword) << endl;
-
-	///унарные операторы (++, --) - ПОВТОРИТЬ!!!
-
-
-	//операторы сравнения - >, <, <= и т.д
-
-
-	bool operator != (const NPC& other) const {
-		return !(*this == other);
+	virtual PlayerClass GetClass() const
+	{
+		return PlayerClass::none;
 	}
 
-	bool operator< (const NPC& other) const {
-		
-		return this->lvl < other.lvl;
+	friend void TakeDamage(NPC* npc, unsigned int damage);
 
-	}
-
-	bool operator> (const NPC& other) const {
-		return other > *this;
-	}
-
-	bool operator <= (const NPC& other) const {
-		return !(other < *this);
-	}
-
-	bool operator >= (const NPC& other) const {
-		return !(*this < other);
-	}
-
-
+	//сравнение персонажей по уровню
+	bool operator==(const NPC& other) const { return lvl == other.lvl; }
+	bool operator!=(const NPC& other) const { return !(*this == other); }
+	bool operator<(const NPC& other) const { return lvl < other.lvl; }
+	bool operator>(const NPC& other) const { return other < *this; }
+	bool operator<=(const NPC& other) const { return !(other < *this); }
+	bool operator>=(const NPC& other) const { return !(*this < other); }
 };
 
-//реализация оператора сравнени для персонажей!!! паладин и волшебник!!
-// по уровню, по амуниции (потом)
-//(<=,>=)
+void TakeDamage(NPC* npc, unsigned int damage);

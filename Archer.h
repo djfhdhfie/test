@@ -1,25 +1,30 @@
 #pragma once
+#include <iosfwd>
 #include <vector>
-#include <string>
 #include "NPC.h"
 #include "Weapon.h"
 
 class Archer : virtual public NPC
 {
 protected:
-	short agility{ 25 };
+	short agility{ 35 };
 	std::vector<Weapon> weapons;
 
 public:
-	Archer(); // Конструктор (без тела)
-
-	// Переопределенные методы (обрати внимание на override, без тела)
+	Archer();
 	void Create() override;
-	void GetInfo();
-	void Relaculate();
-
-	// Собственный метод
+	void GetInfo() const override;
+	void Relaculate() override;
 	void GetWeapon();
+	void SetWeaponQuality(WeaponQuality quality) override;
 
-	~Archer(); // Деструктор
+	void Save(std::ostream& out) const override;
+	bool Load(std::istream& in) override;
+
+	PlayerClass GetClass() const override
+	{
+		return PlayerClass::archer;
+	}
+
+	~Archer() override;
 };

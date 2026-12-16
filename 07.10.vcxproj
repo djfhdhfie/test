@@ -132,6 +132,8 @@
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"C:\Users\men'\Desktop\языки программ\libs-20261216\libs\SFML\include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ClCompile Include="Archer.cpp" />
+    <ClCompile Include="characterfactory.cpp" />
+    <ClCompile Include="Evil.cpp" />
     <ClCompile Include="GameEvents.cpp" />
     <ClCompile Include="GameLog.cpp" />
     <ClCompile Include="GameStatistics.cpp" />
@@ -142,22 +144,29 @@
     <ClCompile Include="Rogue.cpp" />
     <ClCompile Include="Warrior.cpp" />
     <ClCompile Include="Warrior.h" />
+    <ClCompile Include="Weapon.cpp" />
     <ClCompile Include="Wizard.cpp" />
     <ClCompile Include="Wizard.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Archer.h" />
+    <ClInclude Include="characterfactory.h" />
     <ClInclude Include="Characters.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Evil.h" />
     <ClInclude Include="GameEvents.h" />
     <ClInclude Include="GameLog.h" />
     <ClInclude Include="GameStatistics.h" />
+    <ClInclude Include="IGameEventListener.h" />
     <ClInclude Include="Paladin.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="playerclass.h" />
     <ClInclude Include="Rogue.h" />
     <ClInclude Include="Spell.h" />
     <ClInclude Include="Weapon.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CppProperties.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

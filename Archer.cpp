@@ -1,5 +1,7 @@
 #include "Archer.h"
 #include <iostream>
+#include <ostream>
+#include <istream>
 #include "Enums.h" //для WeaponQuality и GetQualityName
 
 Archer::Archer()
@@ -12,16 +14,21 @@ Archer::Archer()
 
 void Archer::Create()
 {
-	std::cout << "Вы создали лучника\nЗадайте имя игрока\n" << std::endl;
-	std::cin >> name;
-	GetInfo();
+	std::cout << "Вы создали лучника\nЗадайте имя игрока" << std::endl;
+	ReadName();
 	GetWeapon();
+	GetInfo();
 }
 
-void Archer::GetInfo()
+void Archer::GetInfo() const
 {
 	NPC::GetInfo();
 	std::cout << "ловкость: " << agility << std::endl;
+	for (const Weapon& weapon : weapons)
+	{
+		std::cout << "оружие: " << weapon.name << ", урон " << weapon.damage
+			<< ", качество: " << GetQualityName(weapon.quality) << std::endl;
+	}
 }
 
 void Archer::GetWeapon()
@@ -36,10 +43,28 @@ void Archer::GetWeapon()
 	std::cout << "Качество оружия: " << GetQualityName(weapons[0].quality) << std::endl;
 }
 
+void Archer::SetWeaponQuality(WeaponQuality quality)
+{
+	if (!weapons.empty())
+		weapons.front().quality = quality;
+}
+
 void Archer::Relaculate()
 {
 	NPC::Relaculate();
 	damage += agility / 10;
+}
+
+void Archer::Save(std::ostream& out) const
+{
+	NPC::Save(out);
+	out << agility << '\n';
+	SaveWeapons(out, weapons);
+}
+
+bool Archer::Load(std::istream& in)
+{
+	return NPC::Load(in) && (in >> agility) && LoadWeapons(in, weapons);
 }
 
 Archer::~Archer()

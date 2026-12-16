@@ -1,4 +1,5 @@
 #pragma once
+#include <iosfwd>
 #include <vector>
 #include <string>
 #include "NPC.h"
@@ -13,10 +14,18 @@ protected:
 public:
 	Rogue();
 	void Create() override;
-	void GetInfo();
-	void Relaculate();
-
+	void GetInfo() const override;
+	void Relaculate() override;
 	void GetWeapon();
+	void SetWeaponQuality(WeaponQuality quality) override;
 
-	~Rogue();
+	void Save(std::ostream& out) const override;
+	bool Load(std::istream& in) override;
+
+	PlayerClass GetClass() const override
+	{
+		return PlayerClass::rogue;
+	}
+
+	~Rogue() override;
 };

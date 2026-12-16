@@ -1,9 +1,10 @@
-﻿#include <iostream> 
-#include <vector>
+﻿#include <iostream>
+#include <limits>
 #include <memory>
 #include <string>
 
 #include <cstdlib>
+#include <clocale>
 #include "Enums.h"
 #include "NPC.h"
 #include "Weapon.h"
@@ -15,15 +16,11 @@
 #include "Rogue.h"
 #include "Evil.h"
 #include "Player.h"
+#include "characterfactory.h"
 
-#include <SFML/Graphics.hpp>
-#include <imgui.h>
-#include <imgui-SFML.h>
-
-#include <GameEvents.h>
-#include <GameLog.h>
-//добавить остальные
-
+#include "GameEvents.h"
+#include "GameLog.h"
+#include "GameStatistics.h"
 
 using namespace std;
 
@@ -35,118 +32,30 @@ void ClearScreen() {
 #endif
 }
 
-//реализуем сравнение обычным методом (внутри класса - в оружие)
-//bool isEqual(const Weapon& other) const;
-
-
-void TakeDamage(NPC* npc, unsigned int damage)
+void WaitEnter()
 {
-	npc->SetHealth(npc->GetHealth() - damage);
-	cout << "Вам нанесли урон: " << endl;
-	cout << "Оставшееся здоровье = " << npc->GetHealth() << endl; //используем геттер, так как health защищен
+	cout << "Нажмите Enter для продолжения...";
+	string rest;
+	getline(cin, rest);
 }
 
-string GetQualityName(WeaponQuality quality) {
-	switch (quality) {
-	case WeaponQuality::Common: return "Обычное";
-	case WeaponQuality::Uncommon: return "Необычное";
-	case WeaponQuality::Rare: return "Редкое";
-	case WeaponQuality::Epic: return "Эпическое";
-	case WeaponQuality::Legendary: return "Легендарное";
-	default: return "Неизвестно";
-	}
-}
-
-
-
-
-int main()
+//безопасное чтение числа: при мусоре очищаем поток и возвращаем false. после успешного чтения отбрасываем остаток строки
+bool ReadInt(int& value)
 {
-	
-	GameLog log;
-	GameStatistics statistics;
-	GameEvents events;
-
-
-
-	GameLog log;
-	GameStatistics statistics;
-
-	vector<IGameEventListener*> listeners;
-
-	listeners.push_back(&log);
-	listeners.push_back(&statistics);
-
-	for (IGameEventListener* listener : listeners) //код расширяемый, можем добавлять, не изменяя ничего в классах
-		listener->OnlyUp("Gena", 3);
-	statistics.Show();
-
-
-	Player player;
-	GameStatistics currentState = GameState::MainMenu;
-
-	/*IGameEventListener& listener = log; //создалась ссылка на объект, это не сам объект
-	listener.OnLvlUp("Arthur", 2);
-	*/
-
-
-
-	system("chcp 1251");
-	setlocale(LC_ALL, "Rus");
-
-	Player player;
-
-	int choice = 0;
-	cout << "Присядь путник у костра и расскажи, кто ты:" << endl;
-	cout << "\t1 - воин\n\t2 - волшебник\n\t3 - паладин\n\t4 - лучник\n\t5 - разбойник" << endl;
-	cin >> choice;
-
-	if (cin.fail() || choice < 1 || choice > 5) {
-		cout << "Таких героев еще не было в наших краях.\nПопытай удачу в поле!" << endl;
-		return 0;
-	}
-
-	CharacterType type = static_cast<CharacterType>(choice);
-
-	switch (type)
+	if (cin >> value)
 	{
-	case CharacterType::Warrior:
-		cout << "Воин — мастер ближнего боя, высокая броня и сила.\n";
-		player.Create(make_unique<Warrior>());
-		break;
-	case CharacterType::Wizard:
-		cout << "Маг — повелитель стихий, большой урон, но мало здоровья.\n";
-		player.Create(make_unique<Wizard>());
-		break;
-	case CharacterType::Paladin:
-		cout << "Паладин — сочетает силу воина и магию волшебника.\n";
-		player.Create(make_unique<Paladin>());
-		break;
-	case CharacterType::Archer:
-		cout << "Лучник — быстрый стрелок, бьёт издалека.\n";
-		player.Create(make_unique<Archer>());
-		break;
-	case CharacterType::Rogue:
-		cout << "Разбойник — скрытный убийца с высоким уроном.\n";
-		player.Create(make_unique<Rogue>());
-		break;
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		return true;
 	}
+	if (cin.eof())
+		return false; // ввод закончился, очищать нечего
+	cin.clear();
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	return false;
+}
 
-	int q = 0;
-	cout << "\nВыберите качество оружия:" << endl;
-	cout << "\t1 - Обычное\n\t2 - Необычное\n\t3 - Редкое\n\t4 - Эпическое\n\t5 - Легендарное" << endl;
-	cin >> q;
-
-	if (cin.fail() || q < 1 || q > 5) {
-		cout << "Некорректное качество оружия." << endl;
-		return 0;
-	}
-
-	//п.6 преобразование числа в enum class и вывод в консоль
-	WeaponQuality quality = static_cast<WeaponQuality>(q);
-	cout << "\n[Пункт 6] Индекс выбранного персонажа: " << static_cast<int>(type) << endl;
-	cout << "[Пункт 6] Индекс выбранного качества:   " << static_cast<int>(quality) << endl;
-
+void PrintQualityInfo(WeaponQuality quality)
+{
 	cout << "\n=== Свойства выбранного оружия ===" << endl;
 	switch (quality)
 	{
@@ -161,12 +70,169 @@ int main()
 	case WeaponQuality::Legendary:
 		cout << "Качество: Легендарное\nРедкость: единственное в своём роде\nБонус к урону: +20\nСтоимость: бесценно\n"; break;
 	}
+}
 
-	return 0;
+//выбор класса и качества оружия
+bool CreateNewHero(Player& player)
+{
+	int choice = 0;
+	cout << "Присядь путник у костра и расскажи, кто ты:" << endl;
+	cout << "\t1 - воин\n\t2 - волшебник\n\t3 - паладин\n\t4 - лучник\n\t5 - разбойник" << endl;
 
+	if (!ReadInt(choice) || choice < 1 || choice > 5) {
+		cout << "Таких героев еще не было в наших краях.\nПопытай удачу в поле!" << endl;
+		return false;
+	}
 
+	PlayerClass type = static_cast<PlayerClass>(choice);
 
-	Weapon axe, sword;
+	switch (type)
+	{
+	case PlayerClass::warrior:
+		cout << "Воин — мастер ближнего боя, высокая броня и сила.\n"; break;
+	case PlayerClass::wizard:
+		cout << "Маг — повелитель стихий, большой урон, но мало здоровья.\n"; break;
+	case PlayerClass::paladin:
+		cout << "Паладин — сочетает силу воина и магию волшебника.\n"; break;
+	case PlayerClass::archer:
+		cout << "Лучник — быстрый стрелок, бьёт издалека.\n"; break;
+	case PlayerClass::rogue:
+		cout << "Разбойник — скрытный убийца с высоким уроном.\n"; break;
+	default: break;
+	}
+
+	int q = 0;
+	cout << "\nВыберите качество оружия:" << endl;
+	cout << "\t1 - Обычное\n\t2 - Необычное\n\t3 - Редкое\n\t4 - Эпическое\n\t5 - Легендарное" << endl;
+
+	if (!ReadInt(q) || q < 1 || q > 5) {
+		cout << "Некорректное качество оружия." << endl;
+		return false;
+	}
+
+	//преобразование числа в enum class и вывод в консоль
+	WeaponQuality quality = static_cast<WeaponQuality>(q);
+	cout << "\nИндекс выбранного персонажа: " << choice << endl;
+	cout << "Индекс выбранного качества:   " << q << endl;
+	PrintQualityInfo(quality);
+
+	player.Create(CreateCharacter(type)); //фабрика создаёт объект нужного класса, Player запускает его Create()
+	player.SetWeaponQuality(quality);
+	cout << "\n--- Итоговые характеристики ---" << endl;
+	player.ShowInfo();
+	return true;
+}
+
+int main()
+{
+#ifdef _WIN32
+	system("chcp 1251 > nul");
+	setlocale(LC_ALL, "Rus");
+#endif
+
+	//подписчики на события: код расширяемый, можно добавлять новых подписчиков, не изменяя классы персонажей
+	GameLog log;
+	GameStatistics statistics;
+	GameEvents events;
+	events.Subscribe(log);
+	events.Subscribe(statistics);
+
+	Player player;
+	player.SetEvents(events);
+
+	GameState currentState = GameState::MainMenu;
+
+	while (currentState != GameState::Exit)
+	{
+		switch (currentState)
+		{
+		case GameState::MainMenu:
+		{
+			ClearScreen();
+			cout << "=== Agrarnii ===" << endl;
+			cout << "1 - Создать нового героя" << endl;
+			cout << "2 - Характеристики героя" << endl;
+			cout << "3 - Повысить уровень" << endl;
+			cout << "4 - Сохранить игру" << endl;
+			cout << "5 - Загрузить игру" << endl;
+			cout << "6 - Выход" << endl;
+
+			int menuChoice = 0;
+			if (!ReadInt(menuChoice) || menuChoice < 1 || menuChoice > 6)
+			{
+				if (cin.eof())
+				{
+					currentState = GameState::Exit;
+					break;
+				}
+				cout << "Введите число от 1 до 6." << endl;
+				WaitEnter();
+				break;
+			}
+
+			switch (menuChoice)
+			{
+			case 1:
+			{
+				CreateNewHero(player);
+				WaitEnter();
+				break;
+			}
+			case 2:
+			{
+				if (player.HasCharacter())
+					player.ShowInfo();
+				else
+					cout << "Сначала создайте героя." << endl;
+				WaitEnter();
+				break;
+			}
+			case 3:
+			{
+				if (player.HasCharacter())
+					player.LvlUp();
+				else
+					cout << "Сначала создайте героя." << endl;
+				WaitEnter();
+				break;
+			}
+			case 4:
+			{
+				if (player.Save("save.txt"))
+					cout << "Игра сохранена!" << endl;
+				else
+					cout << "Ошибка сохранения!" << endl;
+				WaitEnter();
+				break;
+			}
+			case 5:
+			{
+				if (player.Load("save.txt"))
+					cout << "Игра загружена!" << endl;
+				else
+					cout << "Ошибка загрузки!" << endl;
+				WaitEnter();
+				break;
+			}
+			case 6:
+			{
+				currentState = GameState::Exit;
+				break;
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		default:
+			currentState = GameState::Exit;
+			break;
+		}
+	}
+
+	statistics.Show();
+
+	Weapon axe, sword; //сравниваем
 	axe.damage = 25; sword.damage = 25;
 	axe.quality = WeaponQuality::Common; sword.quality = WeaponQuality::Epic;
 	axe.name = "Топор", sword.name = "Меч";
@@ -175,16 +241,13 @@ int main()
 	else
 		cout << "одинаковое оружие" << endl;
 
-	if (axe>= sword)
-		cout << "одинаковое оружие" << endl;
+	if (axe >= sword)
+		cout << "топор не хуже меча" << endl;
 	else
-		cout << "топор дает больше урона" << endl;
-
-	if (axe <= sword)
 		cout << "меч лучше топора" << endl;
-	else
-		cout << "топор лучше меча" << endl;
- }
+
+	return 0;
+}
 
 
 ///player class добавить и так далее
