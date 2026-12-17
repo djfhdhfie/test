@@ -149,7 +149,7 @@ int main()
 		case GameState::MainMenu:
 		{
 			ClearScreen();
-			cout << "=== Agrarnii ===" << endl;
+			cout << "=== Game ===" << endl;
 			cout << "1 - Создать нового героя" << endl;
 			cout << "2 - Характеристики героя" << endl;
 			cout << "3 - Повысить уровень" << endl;
